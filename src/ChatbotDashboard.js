@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./ChatbotDashboard.css";
 
 const INITIAL_HISTORY = [
@@ -12,6 +13,7 @@ const INITIAL_MESSAGES = [
 ];
 
 function ChatbotDashboard() {
+  const navigate = useNavigate();
   const [messages, setMessages] = useState(INITIAL_MESSAGES);
   const [input, setInput] = useState("");
   const [activeChat, setActiveChat] = useState(1);
@@ -57,6 +59,9 @@ function ChatbotDashboard() {
       <div className="main">
         {/* Header */}
         <header className="chat-header">
+          <button className="back-btn" onClick={() => navigate(-1)}>
+            &#8592; Back
+          </button>
           <h1 className="chat-title">AI Chatbot</h1>
         </header>
 
